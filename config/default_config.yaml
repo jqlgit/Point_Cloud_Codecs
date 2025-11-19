@@ -1,0 +1,124 @@
+# Default configuration for point cloud codec benchmarking
+
+# Dataset Configuration
+datasets:
+  # Standard test models
+  stanford_bunny:
+    filename: "bunny.ply"
+    url: "https://graphics.stanford.edu/data/3Dscanrep/bunny.tar.gz"
+    source: "stanford"
+    complexity: "medium"
+  
+  stanford_dragon:
+    filename: "dragon_vrip.ply" 
+    url: "https://graphics.stanford.edu/data/3Dscanrep/dragon.tar.gz"
+    source: "stanford"
+    complexity: "high"
+  
+  stanford_armadillo:
+    filename: "armadillo.ply"
+    url: "https://graphics.stanford.edu/data/3Dscanrep/armadillo.tar.gz"
+    source: "stanford"
+    complexity: "high"
+
+# Codec Configuration
+codecs:
+  draco:
+    name: "Google Draco"
+    type: "geometric"
+    settings:
+      low:
+        compression_level: 1
+        quantization_bits: 8
+        position_quantization: 11
+      medium:
+        compression_level: 5
+        quantization_bits: 10
+        position_quantization: 14
+      high:
+        compression_level: 10
+        quantization_bits: 14
+        position_quantization: 16
+  
+  open3d:
+    name: "Open3D PLY Compression"
+    type: "geometric"
+    settings:
+      low:
+        write_ascii: false
+        compressed: true
+      medium:
+        write_ascii: false
+        compressed: true
+      high:
+        write_ascii: false
+        compressed: true
+  
+  pcl:
+    name: "Point Cloud Library"
+    type: "geometric"
+    settings:
+      low:
+        octree_resolution: 0.01
+        compression_profile: "FAST"
+      medium:
+        octree_resolution: 0.005
+        compression_profile: "MEDIUM"
+      high:
+        octree_resolution: 0.001
+        compression_profile: "HIGH"
+
+# Metrics Configuration
+metrics:
+  compression:
+    - compression_ratio
+    - bits_per_point
+    - file_size_reduction
+  
+  quality:
+    - psnr
+    - hausdorff_distance
+    - point_to_point_distance
+    - chamfer_distance
+  
+  performance:
+    - encoding_time
+    - decoding_time
+    - memory_usage
+
+# Benchmarking Configuration
+benchmark:
+  compression_levels: ["low", "medium", "high"]
+  num_trials: 3  # Number of trials per test for averaging
+  timeout: 300  # Maximum time per codec test (seconds)
+  
+  # Output settings
+  save_intermediate: true
+  save_reconstructed: true
+  generate_visualizations: true
+
+# Visualization Configuration
+visualization:
+  charts:
+    - compression_efficiency
+    - quality_comparison
+    - processing_time
+    - rate_distortion_curves
+  
+  formats:
+    - png
+    - html  # Interactive plots
+    - pdf   # Publication ready
+  
+  dpi: 300
+  figsize: [12, 8]
+
+# Paths Configuration
+paths:
+  data_root: "data"
+  raw_data: "data/raw"
+  compressed_data: "data/compressed"
+  results: "results"
+  metrics_output: "results/metrics"
+  visualizations: "results/visualizations"
+  temp: "temp"
